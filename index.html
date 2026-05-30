@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>La Cucaracha</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="game" aria-label="La Cucaracha game">
+        <div class="hud" aria-live="polite">
+          <div class="meter">
+            <span>Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="meter">
+            <span>Time</span>
+            <strong id="time">60</strong>
+          </div>
+          <div class="meter">
+            <span>Lives</span>
+            <strong id="lives">3</strong>
+          </div>
+          <div class="meter">
+            <span>Combo</span>
+            <strong id="combo">x1</strong>
+          </div>
+        </div>
+
+        <canvas id="gameCanvas" width="1280" height="720"></canvas>
+
+        <div class="overlay is-visible" id="overlay">
+          <div class="panel">
+            <h1>La Cucaracha</h1>
+            <p id="overlayText">Tap the scrambling roaches before they vanish into the kitchen.</p>
+            <button type="button" id="startButton">Start</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
