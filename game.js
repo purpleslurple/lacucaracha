@@ -9,7 +9,7 @@
   const overlayText = document.querySelector("#overlayText");
   const startButton = document.querySelector("#startButton");
 
-  const matchId = "demo-match";
+  const latestScoreKey = "lacucaracha.scoreboard.v1.latest";
   const roundLength = 60;
   const maxLives = 3;
   const roaches = [];
@@ -27,6 +27,8 @@
   let remaining = roundLength;
   let lastTime = performance.now();
   let spawnIn = 0;
+  let matchSequence = 0;
+  let matchId = createMatchId();
   let revision = 0;
   let status = "not_started";
 
@@ -46,6 +48,11 @@
 
   function clamp(value, min, max) {
     return Math.max(min, Math.min(max, value));
+  }
+
+  function createMatchId() {
+    matchSequence += 1;
+    return `demo-match-${Date.now().toString(36)}-${matchSequence}`;
   }
 
   function updateHud() {
@@ -79,13 +86,14 @@
   function publishScore(nextStatus = status) {
     status = nextStatus;
     const snapshot = buildSnapshot(status);
-    localStorage.setItem("lacucaracha.scoreboard.v1.demo-match", JSON.stringify(snapshot));
+    localStorage.setItem(latestScoreKey, JSON.stringify(snapshot));
     window.dispatchEvent(new CustomEvent("score.snapshot", { detail: snapshot }));
     revision += 1;
   }
 
   function resetGame() {
     running = true;
+    matchId = createMatchId();
     score = 0;
     lives = maxLives;
     combo = 1;
