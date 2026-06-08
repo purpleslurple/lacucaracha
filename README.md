@@ -5,7 +5,7 @@ score state; scoreboard clients display the published state.
 
 ## Opening Roadmap
 
-- [ ] Build the score contract.
+- [x] Build the [score contract](docs/scoreboard-contract.md).
 - [ ] Build the game against it.
 - [ ] Build a mock scoreboard to prove it.
 - [ ] Defer Thumb Jam vs. a fresh production scoreboard until the display requirements are real.

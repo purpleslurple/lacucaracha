@@ -1,0 +1,24 @@
+{
+  "contractVersion": "1.0",
+  "type": "score.snapshot",
+  "match": {
+    "id": "demo-match",
+    "revision": 7,
+    "status": "in_progress",
+    "updatedAt": "2026-05-25T23:15:08Z",
+    "competitors": [
+      {
+        "id": "left",
+        "displayName": "Left Side",
+        "score": 12,
+        "position": "left"
+      },
+      {
+        "id": "right",
+        "displayName": "Right Side",
+        "score": 9,
+        "position": "right"
+      }
+    ]
+  }
+}
