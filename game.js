@@ -32,6 +32,13 @@
   let revision = 0;
   let status = "not_started";
 
+  function registerOfflineCache() {
+    if (!("serviceWorker" in navigator)) return;
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
   function resize() {
     const rect = canvas.getBoundingClientRect();
     dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
@@ -86,7 +93,11 @@
   function publishScore(nextStatus = status) {
     status = nextStatus;
     const snapshot = buildSnapshot(status);
-    localStorage.setItem(latestScoreKey, JSON.stringify(snapshot));
+    try {
+      localStorage.setItem(latestScoreKey, JSON.stringify(snapshot));
+    } catch (error) {
+      // Score events still work even when browser storage is unavailable.
+    }
     window.dispatchEvent(new CustomEvent("score.snapshot", { detail: snapshot }));
     revision += 1;
   }
@@ -430,6 +441,7 @@
   canvas.addEventListener("pointerdown", handlePointer);
   startButton.addEventListener("click", resetGame);
 
+  registerOfflineCache();
   resize();
   updateHud();
   publishScore("not_started");
